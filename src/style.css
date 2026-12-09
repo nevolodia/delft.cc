@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+@import './features/schedule/schedule.css';
+@import './features/course/course.css';
+
+@font-face {
+  font-family: 'Abril Fatface';
+  src: url('/fonts/abril-fatface/abril-fatface-latin-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-ink: #242020;
+  --color-muted: #625b59;
+  --color-line: #e8e2e0;
+  --color-divider: #cfc5c1;
+  --color-surface: color-mix(in srgb, #fcfbfa 80%, white 20%);
+  --color-accent: #b72e25;
+  --color-accent-soft: #fdf1ef;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-surface text-base leading-relaxed text-ink antialiased;
+  }
+
+  a[href] {
+    @apply cursor-crosshair;
+  }
+
+  a:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  dt {
+    @apply text-muted;
+  }
+
+  dd {
+    @apply mt-1 font-semibold;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
+
+  .page {
+    @apply grow pt-5 pb-10 sm:pt-7 sm:pb-14;
+  }
+
+  .normal-text {
+    @apply text-base leading-relaxed;
+  }
+
+  .heading-2 {
+    @apply text-[clamp(2rem,4vw,2.75rem)] leading-tight font-normal;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .year-heading {
+    @apply text-2xl;
+  }
+
+  .heading-3 {
+    @apply text-xl leading-snug font-semibold;
+  }
+
+  .table-text {
+    @apply text-sm leading-normal;
+  }
+
+  .wordmark {
+    @apply text-[clamp(2.75rem,7vw,4rem)] leading-none font-normal;
+    font-family: 'Abril Fatface', Georgia, serif;
+  }
+
+  .programme-link {
+    @apply text-base leading-normal font-semibold text-muted;
+  }
+
+  .programme-link:hover {
+    @apply bg-white text-ink;
+  }
+
+  .programme-link[data-active] {
+    @apply bg-accent-soft text-accent;
+  }
+
+  .back-link {
+    @apply inline-flex items-baseline gap-1.5 rounded-sm font-semibold text-accent;
+  }
+
+  .back-link-icon {
+    @apply leading-none;
+  }
+
+  .back-link:hover > .back-link-label {
+    @apply underline;
+  }
+
+}

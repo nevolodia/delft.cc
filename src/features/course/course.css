@@ -1,0 +1,45 @@
+@layer components {
+
+  .wiki-layout {
+    display: grid;
+    grid-template-areas: 'content' 'info';
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .wiki-content {
+    grid-area: content;
+  }
+
+  .wiki-infobox {
+    grid-area: info;
+  }
+
+  @media (min-width: 40rem) {
+    .wiki-layout {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      grid-template-areas: 'content info';
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .wiki-layout {
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      gap: 2rem;
+    }
+
+  }
+
+  .course-information > div {
+    @apply grid grid-cols-2 items-baseline gap-2 border-b border-line px-4 py-3 last:border-b-0;
+  }
+
+  .course-information dt {
+    @apply text-ink font-normal;
+  }
+
+  .course-information dd {
+    @apply m-0 font-normal;
+    overflow-wrap: anywhere;
+  }
+}

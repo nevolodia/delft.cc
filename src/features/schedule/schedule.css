@@ -1,0 +1,83 @@
+@layer components {
+
+  .course-title {
+    @apply text-[0.9375rem] leading-snug;
+  }
+
+  .schedule-table td {
+    @apply align-top;
+  }
+
+  .schedule-table td:not(:empty) {
+    @apply border border-line first:border-l-0 last:border-r-0;
+  }
+
+  .schedule-table tbody tr:last-child td,
+  .schedule-table td[rowspan='0'] {
+    @apply border-b-0;
+  }
+
+  .schedule-table td:has(> .course-link:only-child) {
+    @apply relative cursor-crosshair transition-colors;
+  }
+
+  .course-link,
+  .course-link * {
+    @apply cursor-crosshair;
+  }
+
+  .choice-heading {
+    @apply relative flex items-center gap-2 bg-surface px-4 py-2 text-muted;
+  }
+
+  .variant-heading {
+    @apply text-sm leading-5;
+  }
+
+  .info-symbol {
+    @apply grid size-4 shrink-0 place-items-center rounded-full border border-current text-xs leading-none font-bold;
+  }
+
+  .info-notice {
+    @apply text-sm leading-relaxed;
+  }
+
+  .choice-heading button {
+    @apply cursor-crosshair;
+  }
+
+  .choice-heading:has(+ .course-link) {
+    @apply max-lg:gap-1 max-lg:px-2;
+  }
+
+  .choice-heading + .course-link {
+    @apply relative border-t border-line;
+  }
+
+  .schedule-table td:has(> .course-link:only-child:is(:hover, :focus-visible)),
+  .choice-heading + .course-link:is(:hover, :focus-visible) {
+    @apply bg-accent-soft;
+  }
+
+  .schedule-table td:has(> .course-link:only-child:active),
+  .choice-heading + .course-link:active {
+    @apply bg-accent/15 transition-none;
+  }
+
+  .course-link::after {
+    content: '';
+    @apply absolute inset-0 cursor-crosshair;
+  }
+
+  .course-link:is(:hover, :focus-visible, :active) > .course-title {
+    @apply text-accent underline underline-offset-2;
+  }
+
+  .course-link:focus-visible {
+    @apply outline-none;
+  }
+
+  .course-link:focus-visible::after {
+    @apply outline-2 -outline-offset-2 outline-accent;
+  }
+}
